@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Tugmaks\DoctrineWalkersTest;
 
+use Doctrine\DBAL\Configuration as DbalConfiguration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\ORM\Configuration;
@@ -45,6 +46,8 @@ abstract class AbstractWalkerTestCase extends TestCase
 
         $connectionMock->method('getDatabasePlatform')
             ->willReturn(new PostgreSQLPlatform());
+        $connectionMock->method('getConfiguration')
+            ->willReturn(new DbalConfiguration());
 
         $this->connectionMock = $connectionMock;
         $this->configuration = $config;
